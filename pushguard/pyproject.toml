@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pushguard"
+version = "0.1.0"
+description = "Catch leaked API keys and passwords before you push them"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["security", "secrets", "git", "pre-commit", "api-keys"]
+
+[project.scripts]
+pushguard = "pushguard:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+py-modules = ["pushguard"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
